@@ -1,57 +1,65 @@
 :root {
-    --primary-color: #0f9d58; /* Verde para destaque */
-    --primary-hover: #0c7b46; /* Verde mais escuro no hover */
+    --primary-color: #0f9d58;
+    --primary-hover: #0c7b46;
     --link-color: #0f9d58;
 }
 
-/* 1. SELETOR POR TAG (Obrigatório) */
 /* Aplica um estilo base a todos os links */
 a {
     text-decoration: none;
     cursor: pointer;
 }
 
-/* Estilo para a Seção Hero com Imagem de Fundo (Requisito: Imagem de Fundo) */
+/* Estilo para a Seção Hero com Imagem de Fundo */
 .hero-section {
-    /* Substitua 'caminho/para/sua/imagem.jpg' pela sua imagem real */
-    background-image: url('../img/hero-bg.jpg');
+    background-image: url('../hero-bg.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    /* Adiciona uma camada escura para o texto branco se destacar*/
-    background-color: rgba(0, 0, 0, 0.6);
-    background-blend-mode: overlay; /* Mistura a cor com a imagem */
+    background-color: rgba(0, 0, 0, 0.4);
+    background-blend-mode: overlay;
     min-height: 400px;
-    display: flex; /* Uso de flexbox para centralizar o conteúdo */
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-/* 2. SELETOR POR CLASSE (Obrigatório) */
-/* Atualizando .artist-card-container para usar Grid em telas maiores */
-.artist-card-container {
-    /* USO DE FLEXBOX OBRIGATÓRIO (Mantenha o flexbox para layouts menores ou fallback) */
-    display: flex; 
-    flex-wrap: wrap; 
-    justify-content: center;
-    gap: 30px; /* Espaçamento entre os cards */
+@media (max-width: 768px) {
+    .hero-section {
+        background-color: rgba(0, 0, 0, 0.2);
+    }
 }
-@media (min-width: 1024px) { /* A partir do breakpoint 'lg' */
+
+.artist-card-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+}
+
+@media (min-width: 1024px) {
+
+    /* A partir do breakpoint 'lg' */
     .artist-card-container {
         /* USO DE GRID (Opcional, mas atende ao requisito avançado de CSS) */
         display: grid;
-        grid-template-columns: 1fr 1fr; /* Duas colunas de largura igual */
-        max-width: 1200px; /* Limita a largura do container se necessário */
+        grid-template-columns: repeat(2, 1fr);
+        /* Duas colunas iguais */
+        max-width: 1200px;
+        /* Limita a largura do container */
         margin-left: auto;
         margin-right: auto;
+        align-items: stretch;
+        /* Garante que os cards na mesma linha tenham a mesma altura */
     }
 }
 
 /* 3. SELETOR POR ID (Obrigatório) */
 /* Estilo específico para o cabeçalho principal */
 #main-header {
-    border-bottom: 2px solid var(--primary-color); /* Linha sutil para destaque */
+    border-bottom: 2px solid var(--primary-color);
+    /* Linha sutil para destaque */
 }
 
 /* 4. SELETOR DESCENDENTE (Obrigatório) */
@@ -63,20 +71,20 @@ footer a {
 
 /* 5. SELETOR DE FILHO (>) (Obrigatório) */
 /* Seleciona apenas os <li> que são filhos diretos da ul#desktop-menu */
-#desktop-menu > li {
+#desktop-menu>li {
     padding: 0 5px;
 }
 
 /* 6. PSEUDO-CLASSE :HOVER (Obrigatório - Mínimo 1 Avançado) */
 /* Efeito de destaque ao passar o mouse sobre links no rodapé */
 footer a:hover {
-    color: var(--primary-color); 
+    color: var(--primary-color);
     text-decoration: underline;
 }
 
 /* Exemplo de Estilização de Formulário (Requisito) */
 /* Estiliza o campo de input */
-.form-input-group input[type="text"], 
+.form-input-group input[type="text"],
 .form-input-group input[type="email"],
 .form-input-group input[type="number"],
 .form-input-group textarea,
@@ -97,13 +105,15 @@ footer a:hover {
 .form-input-group select:focus {
     border-color: var(--primary-color);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(15, 157, 88, 0.5); /* Sombra verde */
+    box-shadow: 0 0 0 3px rgba(15, 157, 88, 0.5);
+    /* Sombra verde */
 }
 
 /* 7. MEDIA QUERY (Opcional, mas incluído para boa prática/demonstração) */
 /* Ajusta o tamanho da fonte do título principal em telas menores (Mínimo 1 Obrigatório) */
 @media (max-width: 640px) {
     #main-header .text-3xl {
-        font-size: 1.75rem; /* 28px */
+        font-size: 1.75rem;
+        /* 28px */
     }
 }

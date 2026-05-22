@@ -94,18 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ===================================================
-    // REQUISITOS ADICIONAIS DE JS: ARRAYS E OBJETOS
-    // ===================================================
-
-    // Array de Objetos para armazenar dados (Obrigatório)
     const artistas = [
         { nome: 'Kaique "The Shadow"', especialidade: 'Blackwork', email: 'kaique@corpustcult.com' },
         { nome: 'Julia "Ink Flow"', especialidade: 'Aquarela', email: 'julia@corpustcult.com' },
         { nome: 'Ramon "Geometric"', especialidade: 'Geométrico', email: 'ramon@corpustcult.com' }
     ];
 
-    // Exemplo de Função com Loop (for, forEach ou map) e Condicional (if)
     function buscarArtistaPorEspecialidade(especialidade) {
         // USO DE LOOP (forEach)
         let encontrados = [];
@@ -123,10 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Exemplo de chamada da função ao carregar a página
     buscarArtistaPorEspecialidade('Blackwork');
-
-    // ----------------------------------------------------------------
-    // EXEMPLO DE CRIAR/ALTERAR ELEMENTOS (createElement, appendChild, textContent)
-    // ----------------------------------------------------------------
     const footerElement = document.querySelector('footer div.text-center');
 
     if (footerElement) {
