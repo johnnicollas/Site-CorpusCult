@@ -20,5 +20,8 @@
   "homepage": "https://github.com/johnnicollas/Site-CorpusCult#readme",
   "dependencies": {
     "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.3.0"
   }
 }
