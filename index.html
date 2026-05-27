@@ -5,8 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corpus Cult - Estúdio de Tatuagem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="hero-bg.webp">
     <!-- Carrega a biblioteca Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -67,14 +71,16 @@
 
             <!-- Logo da Corpus Cult -->
             <div class="mb-6">
-                <img src="logo-icon-white.png" alt="Logo Corpus Cult"
+                <img src="logo-icon-white.webp" alt="Logo Corpus Cult" width="144" height="144" fetchpriority="high"
                     class="w-36 h-36 mx-auto rounded-full border-2 border-green-500">
             </div>
 
             <!-- Painel Glassmorphism -->
-            <div class="max-w-2xl mx-4 md:mx-auto bg-black/45 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/10 shadow-2xl">
+            <div
+                class="max-w-2xl mx-4 md:mx-auto bg-black/45 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/10 shadow-2xl">
                 <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4">Arte na Sua Pele</h1>
-                <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-xl mx-auto">Experiência e criatividade em cada traço. Transforme
+                <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-xl mx-auto">Experiência e criatividade em cada
+                    traço. Transforme
                     sua ideia em uma arte única.</p>
 
                 <a href="contato.html"
@@ -91,7 +97,7 @@
                 <!-- Card do Artista 1 -->
                 <div
                     class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-sandro.jpg" onerror="this.onerror=null;" alt="Foto do tatuador Sandro"
+                    <img src="foto-sandro.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto do tatuador Sandro"
                         class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
                     <div class="flex flex-col flex-1 h-full w-full">
                         <h3 class="text-2xl font-semibold text-white">Sandro Pereira</h3>
@@ -120,7 +126,7 @@
                 <!-- NOVO: Card do Artista 2-->
                 <div
                     class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-laura.jpg" onerror="this.onerror=null;" alt="Foto da Laura"
+                    <img src="foto-laura.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto da Laura"
                         class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
                     <div class="flex flex-col flex-1 h-full w-full">
                         <h3 class="text-2xl font-semibold text-white">Laura Sampaio</h3>
@@ -149,7 +155,7 @@
                 <!-- Card do Artista 3 -->
                 <div
                     class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-yanci.jpg" onerror="this.onerror=null;" alt="Foto do tatuador Yanci"
+                    <img src="foto-yanci.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto do tatuador Yanci"
                         class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
                     <div class="flex flex-col flex-1 h-full w-full">
                         <h3 class="text-2xl font-semibold text-white">Yanci</h3>
@@ -160,7 +166,7 @@
                             <li>Fine-line</li>
                         </ul>
                         <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/yanci.tattoo/" target="_blank"
+                            <a href="https://www.instagram.com/yancitatuagem?igsh=MWY4OGdoY2NlM2Jqeg==" target="_blank"
                                 class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -178,7 +184,7 @@
                 <!-- Card do Artista 4 -->
                 <div
                     class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-gabriel.jpg" onerror="this.onerror=null;" alt="Foto de Gabriel"
+                    <img src="foto-gabriel.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto de Gabriel"
                         class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
                     <div class="flex flex-col flex-1 h-full w-full">
                         <h3 class="text-2xl font-semibold text-white">Gabriel</h3>
@@ -207,7 +213,7 @@
                 <!-- Card do Artista 5 -->
                 <div
                     class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-erik.jpg" onerror="this.onerror=null;" alt="Foto de Erik"
+                    <img src="foto-erik.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto de Erik"
                         class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
                     <div class="flex flex-col flex-1 h-full w-full">
                         <h3 class="text-2xl font-semibold text-white">Erik</h3>
@@ -236,7 +242,7 @@
                 <!-- Card do Artista 6 -->
                 <div
                     class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-juliana.jpg" onerror="this.onerror=null;" alt="Foto de Juliana"
+                    <img src="foto-juliana.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto de Juliana"
                         class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
                     <div class="flex flex-col flex-1 h-full w-full">
                         <h3 class="text-2xl font-semibold text-white">Juliana</h3>
@@ -283,7 +289,7 @@
                 <a href="https://www.instagram.com/p/DVPS4SwAb2I/" target="_blank"
                     class="block group relative overflow-hidden rounded-xl shadow-lg border-2 border-gray-800 hover:border-green-600 transition transform hover:scale-[1.01]">
                     <!-- Imagem da Postagem -->
-                    <img src="post1.jpg" onerror="this.onerror=null;" alt="Tatuagem Solo Leveling"
+                    <img src="post1.webp" loading="lazy" width="600" height="600" onerror="this.onerror=null;" alt="Tatuagem Solo Leveling"
                         class="w-full h-full object-cover aspect-square transition duration-500 group-hover:opacity-75">
 
                     <!-- Overlay de Ícone de Link (aparece no hover) -->
@@ -301,7 +307,7 @@
                 <!-- Postagem 2 -->
                 <a href="https://www.instagram.com/p/DVqcvZWjSF1/" target="_blank"
                     class="block group relative overflow-hidden rounded-xl shadow-lg border-2 border-gray-800 hover:border-green-600 transition transform hover:scale-[1.01]">
-                    <img src="post2.jpg" onerror="this.onerror=null;" alt="Tatuagem fechamento de braço BioOrganico"
+                    <img src="post2.webp" loading="lazy" width="600" height="600" onerror="this.onerror=null;" alt="Tatuagem fechamento de braço BioOrganico"
                         class="w-full h-auto object-cover aspect-square transition duration-500 group-hover:opacity-75">
 
                     <div
@@ -318,7 +324,7 @@
                 <!-- Postagem 3 -->
                 <a href="https://www.instagram.com/p/DVjbRmqkbkq/?img_index=1" _blank"
                     class="block group relative overflow-hidden rounded-xl shadow-lg border-2 border-gray-800 hover:border-green-600 transition transform hover:scale-[1.01]">
-                    <img src="post3.jpg" onerror="this.onerror=null;" alt="Tatuagem Águia"
+                    <img src="post3.webp" loading="lazy" width="600" height="600" onerror="this.onerror=null;" alt="Tatuagem Águia"
                         class="w-full h-auto object-cover aspect-square transition duration-500 group-hover:opacity-75">
 
                     <div

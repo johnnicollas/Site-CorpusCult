@@ -10,25 +10,24 @@ a {
     cursor: pointer;
 }
 
+/* Estilo para a Seção Hero com Imagem de Fundo */
 .hero-section {
-    background-image: url('../hero-bg.jpg');
+    background-image: url('../hero-bg.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: rgba(0, 0, 0, 0.4);
     background-blend-mode: overlay;
     min-height: 400px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 30px 15px;
 }
 
 @media (max-width: 768px) {
     .hero-section {
-        background-color: rgba(0, 0, 0, 0.2); /* Imagem muito mais visível e nítida no celular */
-        min-height: 350px;
+        background-color: rgba(0, 0, 0, 0.2);
     }
 }
 
@@ -41,14 +40,10 @@ a {
 
 @media (min-width: 1024px) {
 
-    /* A partir do breakpoint 'lg' */
     .artist-card-container {
-        /* USO DE GRID (Opcional, mas atende ao requisito avançado de CSS) */
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        /* Duas colunas iguais */
         max-width: 1200px;
-        /* Limita a largura do container */
         margin-left: auto;
         margin-right: auto;
         align-items: stretch;
@@ -56,35 +51,30 @@ a {
     }
 }
 
-/* 3. SELETOR POR ID (Obrigatório) */
-/* Estilo específico para o cabeçalho principal */
+
 #main-header {
     border-bottom: 2px solid var(--primary-color);
     /* Linha sutil para destaque */
 }
 
-/* 4. SELETOR DESCENDENTE (Obrigatório) */
-/* Seleciona todos os links <a> que estão dentro do rodapé <footer> */
+
 footer a {
     color: #f0f0f0;
     transition: color 0.3s ease;
 }
 
-/* 5. SELETOR DE FILHO (>) (Obrigatório) */
-/* Seleciona apenas os <li> que são filhos diretos da ul#desktop-menu */
+
 #desktop-menu>li {
     padding: 0 5px;
 }
 
-/* 6. PSEUDO-CLASSE :HOVER (Obrigatório - Mínimo 1 Avançado) */
-/* Efeito de destaque ao passar o mouse sobre links no rodapé */
+
 footer a:hover {
     color: var(--primary-color);
     text-decoration: underline;
 }
 
-/* Exemplo de Estilização de Formulário (Requisito) */
-/* Estiliza o campo de input */
+
 .form-input-group input[type="text"],
 .form-input-group input[type="email"],
 .form-input-group input[type="number"],
@@ -100,7 +90,6 @@ footer a:hover {
     transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* PSEUDO-CLASSE :FOCUS (Requisito) */
 .form-input-group input:focus,
 .form-input-group textarea:focus,
 .form-input-group select:focus {
@@ -110,8 +99,6 @@ footer a:hover {
     /* Sombra verde */
 }
 
-/* 7. MEDIA QUERY (Opcional, mas incluído para boa prática/demonstração) */
-/* Ajusta o tamanho da fonte do título principal em telas menores (Mínimo 1 Obrigatório) */
 @media (max-width: 640px) {
     #main-header .text-3xl {
         font-size: 1.75rem;
