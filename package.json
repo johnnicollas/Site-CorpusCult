@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "favicons": "node generate-favicons.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,6 +23,7 @@
     "sharp": "^0.34.5"
   },
   "devDependencies": {
+    "png-to-ico": "^3.0.2",
     "tailwindcss": "^4.3.0"
   }
 }
