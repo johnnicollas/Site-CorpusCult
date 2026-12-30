@@ -79,7 +79,7 @@
         </section>
 
         <!-- Galeria: fotos inteiras, sem corte. --prop é largura ÷ altura da foto,
-             é isso que deixa as três com a mesma altura -->
+             é isso que deixa as três de cada fila com a mesma altura -->
         <section class="artes" id="galeria">
             <div class="artes__cabeca">
                 <h2>Artes em destaque</h2>
@@ -106,6 +106,27 @@
                     </a>
                 </div>
             </div>
+            <div class="artes__fila">
+                <div class="artes__luz" aria-hidden="true">
+                    <img src="img/site/gatos-luz.webp" alt="" width="32" height="32" loading="lazy" style="--prop: 0.5625">
+                    <img src="img/site/tigre-luz.webp" alt="" width="32" height="32" loading="lazy" style="--prop: 0.7505">
+                    <img src="img/site/mao-luz.webp" alt="" width="32" height="32" loading="lazy" style="--prop: 0.7611">
+                </div>
+                <div class="artes__fotos">
+                    <a class="arte" href="https://www.instagram.com/eriknoirtattoo/reel/DgYdVrlhyQE/" target="_blank" rel="noopener" style="--prop: 0.5625">
+                        <img src="img/site/gatos.webp" alt="Tatuagem em microrrealismo de dois gatos lado a lado, dentro de uma moldura oval ornamentada" width="720" height="1280" loading="lazy">
+                        <span class="arte__nome vidro"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Dois gatos <small>por Erik</small></span></span>
+                    </a>
+                    <a class="arte" href="https://www.instagram.com/sandropereira2/p/Db6wNrIFn_h/" target="_blank" rel="noopener" style="--prop: 0.7505">
+                        <img src="img/site/tigre.webp" alt="Tatuagem colorida no peito: um rosto metade dragão verde, metade tigre, ao lado de uma flor vermelha no ombro" width="1080" height="1439" loading="lazy">
+                        <span class="arte__nome vidro"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Tigre e dragão <small>por Sandro</small></span></span>
+                    </a>
+                    <a class="arte" href="https://www.instagram.com/p/DdWyZhflDjN/?img_index=1" target="_blank" rel="noopener" style="--prop: 0.7611">
+                        <img src="img/site/mao.webp" alt="Tatuagem de ornamento gótico em traços pretos, do punho ao dorso da mão" width="1080" height="1419" loading="lazy">
+                        <span class="arte__nome vidro"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Arte autoral na mão <small>por Erik</small></span></span>
+                    </a>
+                </div>
+            </div>
         </section>
 
         <!-- Artistas: a foto escolhida vira o fundo inteiro da seção -->
@@ -119,6 +140,7 @@
                 <button type="button" data-artista="gabriel" aria-pressed="false">Gabriel</button>
                 <button type="button" data-artista="erik" aria-pressed="false">Erik</button>
                 <button type="button" data-artista="juliana" aria-pressed="false">Juliana</button>
+                <button type="button" data-artista="alex" aria-pressed="false">Alex<span> Rodrigues</span></button>
             </div>
 
             <div class="palco__vidro vidro" aria-hidden="true"></div>
@@ -234,6 +256,25 @@
                         <div class="artista__acoes vidro vidro--frente">
                             <a class="botao" href="https://www.instagram.com/juutattoo__/" target="_blank" rel="noopener" aria-label="Instagram de Juliana"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
                             <a class="botao botao--luz" href="contato.html?artista=juliana">Agendar com Juliana</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="artista" id="artista-alex">
+                    <img class="artista__luz" src="img/site/alex-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/alex.webp" alt="Retrato de Alex Rodrigues" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Alex Rodrigues</h3>
+                            <p class="artista__frase">Do blackwork ao old school.</p>
+                            <ul class="artista__estilos">
+                                <li>Blackwork</li>
+                                <li>Realismo preto e cinza</li>
+                                <li>Old school</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/rodrigues_tattoo_/" target="_blank" rel="noopener" aria-label="Instagram de Alex Rodrigues"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=alex">Agendar com Alex</a>
                         </div>
                     </div>
                 </li>

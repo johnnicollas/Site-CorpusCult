@@ -495,7 +495,7 @@ a.painel__base:hover { background: rgb(242 247 238 / .12); }
 }
 
 @media (hover: hover) {
-    .artes__fotos:has(.arte:hover) .arte:not(:hover) img { filter: brightness(.48); }
+    .artes:has(.arte:hover) .arte:not(:hover) img { filter: brightness(.48); }
 }
 
 /* ---------- Palco: a foto do artista vira o fundo inteiro ---------- */
@@ -715,6 +715,11 @@ a.painel__base:hover { background: rgb(242 247 238 / .12); }
     }
 
     .artista__acoes { flex: none; }
+}
+
+/* Telas baixas: os sete nomes encolhem uma linha da grade para a ficha caber na tela */
+@media (min-width: 64rem) and (max-height: 48rem) {
+    .palco__nomes button { min-height: 3.5rem; line-height: 3.5rem; }
 }
 
 /* ---------- Mapa de ponta a ponta ---------- */
