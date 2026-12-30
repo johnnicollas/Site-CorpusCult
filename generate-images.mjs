@@ -70,6 +70,46 @@ async function completarCantos(file, { cx, cy, r }) {
   return sharp(final, raw).png().toBuffer();
 }
 
+// Foto estreita demais para o corte quadrado: continua o ambiente para a
+// esquerda, desfocado, até a foto ficar quadrada. A pessoa não muda.
+// `parede` é a faixa de parede lisa (a cor vem de um trecho sem a planta) e
+// `ombro` é a altura em que a manga encontra a borda: dali para fora ela desce.
+async function alargarParede(file, { lado, parede, ombro }) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  const falta = lado - w;
+  const media = (y, x0, x1, c) => {
+    let soma = 0;
+    for (let x = x0; x < x1; x++) soma += data[(y * w + x) * 3 + c];
+    return soma / (x1 - x0);
+  };
+
+  const fundo = Buffer.alloc(lado * lado * 3);
+  for (let y = 0; y < lado; y++) {
+    const lisa = y >= parede[0] && y < parede[1];
+    for (let x = 0; x < falta + 64; x++) {
+      const origem = y < ombro ? y : Math.max(ombro, Math.round(y - Math.max(0, falta - x) * 0.6));
+      for (let c = 0; c < 3; c++)
+        fundo[(y * lado + x) * 3 + c] = lisa ? media(y, 80, 140, c) : media(origem, 0, 6, c);
+    }
+  }
+
+  const raw = { raw: { width: lado, height: lado, channels: 3 } };
+  const suave = await sharp(fundo, raw).blur(8).raw().toBuffer();
+  const final = Buffer.alloc(fundo.length);
+  for (let y = 0; y < lado; y++) {
+    for (let x = 0; x < lado; x++) {
+      const t = Math.min(1, Math.max(0, (x - falta) / 48)); // 0 = fundo refeito, 1 = foto
+      for (let c = 0; c < 3; c++) {
+        const i = (y * lado + x) * 3 + c;
+        const foto = t > 0 ? data[(y * w + x - falta) * 3 + c] : 0;
+        final[i] = Math.round(suave[i] * (1 - t) + foto * t);
+      }
+    }
+  }
+  return sharp(final, raw).png().toBuffer();
+}
+
 const RETRATOS = [
   { nome: 'sandro', file: 'foto-sandro.jpg' },
   { nome: 'laura', file: 'foto-laura.jpeg' },
@@ -77,10 +117,13 @@ const RETRATOS = [
   { nome: 'gabriel', file: 'foto-gabriel.jpeg', circulo: { cx: 279.5, cy: 280.5, r: 272.5 } },
   { nome: 'erik', file: 'foto-erickson.jpeg', circulo: { cx: 280, cy: 280, r: 272 } },
   { nome: 'juliana', file: 'foto-juliana.jpeg', circulo: { cx: 264, cy: 268, r: 272.5 } },
+  { nome: 'alex', file: 'foto-alex.jpg', ambiente: { lado: 1040, parede: [56, 540], ombro: 800 } },
 ];
 
-async function retrato({ nome, file, circulo }) {
-  const origem = circulo ? await completarCantos(`${SRC}/${file}`, circulo) : `${SRC}/${file}`;
+async function retrato({ nome, file, circulo, ambiente }) {
+  let origem = `${SRC}/${file}`;
+  if (circulo) origem = await completarCantos(origem, circulo);
+  if (ambiente) origem = await alargarParede(origem, ambiente);
   const quadrado = await sharp(origem)
     .resize(960, 960, { fit: 'cover', position: 'top', kernel: 'lanczos3' })
     .sharpen({ sigma: 1.1, m1: 0.4, m2: 1.6 }).png().toBuffer();
@@ -88,7 +131,7 @@ async function retrato({ nome, file, circulo }) {
 }
 
 /* ---------- Tatuagens ----------
-   As fotos são capturas do Instagram: remove os ícones do aplicativo
+   As três primeiras são capturas do Instagram: remove os ícones do aplicativo
    preenchendo só aquele ponto com as cores em volta. */
 async function apagar(file, manchas) {
   const { data, info } = await sharp(file).flatten({ background: '#000' }).removeAlpha()
@@ -116,10 +159,15 @@ const TATUAGENS = [
   { nome: 'cristo', file: 'post1.png', manchas: [{ x: 19, y: 570, rx: 20 }], corte: { left: 0, top: 5, width: 584, height: 584 } },
   { nome: 'coruja', file: 'post2.jpg', manchas: [{ x: 55, y: 967, rx: 32 }] },
   { nome: 'maria', file: 'post3.jpg', manchas: [{ x: 54, y: 976, rx: 32 }, { x: 766, y: 49, rx: 46, ry: 36 }] },
+  { nome: 'gatos', file: 'post4.jpg' },
+  { nome: 'tigre', file: 'post5.jpg' },
+  { nome: 'mao', file: 'post6.jpg' },
 ];
 
 async function tatuagem({ nome, file, manchas, corte }) {
-  let img = await apagar(`${SRC}/${file}`, manchas);
+  let img = manchas
+    ? await apagar(`${SRC}/${file}`, manchas)
+    : await sharp(`${SRC}/${file}`).resize({ width: 1080, withoutEnlargement: true }).png().toBuffer();
   if (corte) img = await sharp(img).extract(corte).resize(876, 876, { kernel: 'lanczos3' }).sharpen({ sigma: 0.8 }).png().toBuffer();
   await Promise.all([webp(sharp(img), nome, 80), luz(img, nome)]);
 }
