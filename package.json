@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "favicons": "node generate-favicons.mjs"
+    "favicons": "node generate-favicons.mjs",
+    "images": "node generate-images.mjs"
   },
   "repository": {
     "type": "git",

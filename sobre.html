@@ -1,125 +1,157 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corpus Cult - Sobre Nós</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Corpus Cult - Sobre o estúdio</title>
+    <meta name="description" content="A história da Corpus Cult, estúdio de tatuagem e piercing fundado em 2015 em Campina Grande, e a equipe que atende você.">
+    <meta name="theme-color" content="#0a1f10">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" as="image" type="image/webp" href="img/site/mural-retrato.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="img/site/mural.webp" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="./css/tailwind.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0d0d0d; color: #f0f0f0; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Grenze+Gotisch:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Grenze+Gotisch:wght@500&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
 </head>
-<body>
 
-    <!-- 1. HEADER OBRIGATÓRIO -->
-    <header id="main-header" class="bg-black/80 shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center h-20">
-            <a href="index.html" class="text-3xl font-bold text-white hover:text-gray-300 transition">
-                Corpus Cult
-            </a>
-            <!-- 2. NAV DE NAVEGAÇÃO OBRIGATÓRIA -->
-            <nav class="hidden md:block">
-                <ul class="flex space-x-6 text-lg" id="desktop-menu">
-                    <li><a href="index.html" class="hover:text-green-500 transition">Início</a></li>
-                    <li><a href="sobre.html" class="text-green-500 transition">Sobre</a></li>
-                    <li><a href="contato.html" class="hover:text-green-500 transition">Contato</a></li>
-                </ul>
-            </nav>
-            <button id="menu-toggle" class="md:hidden text-white p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            </button>
-        </div>
-        <nav id="mobile-menu" class="hidden md:hidden absolute w-full bg-black/90 shadow-2xl transition-all duration-300">
-            <ul class="flex flex-col text-center py-4 space-y-2 text-xl border-t border-gray-800">
-                <li><a href="index.html" class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Início</a></li>
-                <li><a href="sobre.html" class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Sobre</a></li>
-                <li><a href="contato.html" class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Contato</a></li>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+            <rect width="18" height="18" x="3" y="3" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M17 7h.01" />
+        </symbol>
+    </svg>
+
+    <header class="topo vidro">
+        <a class="topo__marca" href="index.html">
+            <img src="img/site/marca-c.webp" alt="" width="54" height="96">
+            Corpus Cult
+        </a>
+        <button class="topo__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"></button>
+        <nav class="topo__nav vidro" id="menu" aria-label="Principal">
+            <ul>
+                <li><a href="index.html#galeria">Galeria</a></li>
+                <li><a href="index.html#artistas">Artistas</a></li>
+                <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- 3. MAIN DE CONTEÚDO PRINCIPAL OBRIGATÓRIO -->
-    <main class="container mx-auto px-4 py-12 min-h-screen">
-        <h1 class="text-4xl font-bold text-green-500 mb-8 text-center">Nossa História e Missão</h1>
+    <main id="conteudo">
 
-        <section class="bg-gray-900 p-8 rounded-xl shadow-2xl mb-12">
-            <p class="text-lg text-gray-400 mb-6">Fundado em 2015, a Corpus Cult nasceu da paixão em unir arte e pele. Acreditamos que cada tatuagem é uma história, uma marca de identidade, e nossa missão é transformar essas visões em obras de arte seguras e duradouras, sempre com o máximo de higiene e profissionalismo.</p>
-            <p class="text-lg text-gray-400">Nossa equipe é composta por artistas dedicados a diversos estilos, garantindo que o seu projeto será executado por um especialista. Venha nos visitar e conhecer o ambiente!</p>
+        <!-- A parede do estúdio de ponta a ponta -->
+        <section class="sala sala--historia">
+            <picture class="sala__foto">
+                <source media="(max-aspect-ratio: 3/4)" srcset="img/site/mural-retrato.webp" type="image/webp">
+                <img src="img/site/mural.webp" alt="Parede verde do estúdio, com o cavalete de desenhos e a estante de camisetas de banda" width="2200" height="1461" fetchpriority="high">
+            </picture>
+
+            <h1>Nossa história</h1>
+
+            <div class="painel historia vidro">
+                <div class="painel__frente vidro vidro--frente">
+                    <p>Fundada em 2015, a Corpus Cult nasceu da paixão em unir arte e pele.</p>
+                    <p>Acreditamos que cada tatuagem é uma história, uma marca de identidade, e nossa missão é transformar essas visões em obras de arte seguras e duradouras, sempre com o máximo de higiene e profissionalismo.</p>
+                    <p>Nossa equipe é composta por artistas dedicados a diversos estilos, garantindo que o seu projeto será executado por um especialista.</p>
+                </div>
+            </div>
         </section>
 
-        <!-- USO DE TABELA -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold text-white mb-6">Estrutura da Equipe Corpus Cult</h2>
-            <div class="overflow-x-auto bg-gray-800 rounded-xl shadow-lg">
-                <table class="min-w-full divide-y divide-gray-700">
-                    <thead class="bg-gray-900">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Nome</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Função</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Especialidade</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-700 text-gray-300">
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">Sandro Pereira</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Tatuador</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Blackwork / Realismo</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">Laura Sampaio</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Piercing e Body Art</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Microdermal / Piercing</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">Gabriel</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Tatuador</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Realismo</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">Yanci</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Tatuador</td>
-                            <td class="px-6 py-4 whitespace-nowrap">OldSchool</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">Erik</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Tatuador</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Oriental</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">Juliana</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Tatuadora</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Blackwork/Colorido</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- Equipe -->
+        <section class="equipe" aria-labelledby="titulo-equipe">
+            <h2 id="titulo-equipe">A equipe</h2>
+            <table role="table">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">Nome</th>
+                        <th role="columnheader" scope="col">Função</th>
+                        <th role="columnheader" scope="col">Especialidade</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <th role="rowheader" scope="row"><a href="index.html#artista-sandro"><img src="img/site/sandro.webp" alt="" width="64" height="64" loading="lazy">Sandro Pereira</a></th>
+                        <td role="cell">Tatuador</td>
+                        <td role="cell">Blackwork e realismo</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row"><a href="index.html#artista-laura"><img src="img/site/laura.webp" alt="" width="64" height="64" loading="lazy">Laura Sampaio</a></th>
+                        <td role="cell">Piercing e body art</td>
+                        <td role="cell">Microdermal e piercing</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row"><a href="index.html#artista-yanci"><img src="img/site/yanci.webp" alt="" width="64" height="64" loading="lazy">Yanci</a></th>
+                        <td role="cell">Tatuador</td>
+                        <td role="cell">Old school</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row"><a href="index.html#artista-gabriel"><img src="img/site/gabriel.webp" alt="" width="64" height="64" loading="lazy">Gabriel</a></th>
+                        <td role="cell">Tatuador</td>
+                        <td role="cell">Realismo</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row"><a href="index.html#artista-erik"><img src="img/site/erik.webp" alt="" width="64" height="64" loading="lazy">Erik</a></th>
+                        <td role="cell">Tatuador</td>
+                        <td role="cell">Oriental</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row"><a href="index.html#artista-juliana"><img src="img/site/juliana.webp" alt="" width="64" height="64" loading="lazy">Juliana</a></th>
+                        <td role="cell">Tatuadora</td>
+                        <td role="cell">Blackwork e colorido</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Convite: o sofá da recepção -->
+        <section class="sala" style="--foco: 50% 28%">
+            <picture class="sala__foto">
+                <img src="img/site/sofa.webp" alt="Recepção do estúdio, com o sofá preto e o balcão ao fundo" width="1800" height="1860" loading="lazy">
+            </picture>
+
+            <h2>Venha nos visitar e conhecer o ambiente</h2>
+
+            <div class="painel vidro">
+                <div class="painel__frente vidro vidro--frente">
+                    <a class="botao botao--luz" href="contato.html">Agende sua sessão</a>
+                </div>
+                <a class="painel__base" href="index.html#localizacao">Rua Irineu Joffily, 235, Centro, Campina Grande</a>
             </div>
         </section>
 
     </main>
 
-    <button id="back-to-top" class="fixed bottom-6 right-6 bg-green-600 text-white p-3 rounded-full shadow-lg hover:bg-green-700 transition-opacity opacity-0 invisible">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
-    </button>
-
-    <!--FOOTER OBRIGATÓRIO -->
-    <footer class="bg-black/90 text-gray-400 py-8 mt-12 border-t border-gray-800">
-        <div class="container mx-auto px-4 text-center">
-            <p>&copy; 2015 Corpus Cult. Todos os direitos reservados.</p>
-            <div class="mt-2 text-sm">
-                <a href="sobre.html" class="hover:text-green-500 mx-2">Política de Privacidade</a> | 
-                <a href="contato.html" class="hover:text-green-500 mx-2">Localização</a>
-            </div>
-        </div>
+    <footer class="rodape">
+        <img class="rodape__selo" src="img/site/selo.webp" alt="Selo Corpus Cult, tattoo e piercing, desde 2015" width="480" height="480" loading="lazy">
+        <ul>
+            <li><a href="index.html#galeria">Galeria</a></li>
+            <li><a href="index.html#artistas">Artistas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <ul>
+            <li><a href="https://wa.me/5583988075802" target="_blank" rel="noopener">WhatsApp (83) 98807-5802</a></li>
+            <li><a href="https://www.instagram.com/corpuscult/" target="_blank" rel="noopener">Instagram @corpuscult</a></li>
+            <li><a href="index.html#localizacao">Rua Irineu Joffily, 235, Centro</a></li>
+            <li><a href="#conteudo">Voltar ao topo</a></li>
+        </ul>
+        <p class="rodape__fim">&copy; Corpus Cult, desde 2015. Todos os direitos reservados.</p>
     </footer>
 
-    <script src="./js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
+
 </html>
