@@ -3,400 +3,284 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corpus Cult - Estúdio de Tatuagem</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Corpus Cult - Estúdio de Tatuagem em Campina Grande</title>
+    <meta name="description" content="Estúdio de tatuagem e piercing no Centro de Campina Grande, desde 2015. Conheça os artistas, veja as artes e agende sua sessão.">
+    <meta name="theme-color" content="#0a1f10">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" as="image" type="image/webp" href="img/site/sala-retrato.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" imagesrcset="img/site/sala-1440.webp 1440w, img/site/sala-2400.webp 2400w" imagesizes="100vw" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" as="image" href="hero-bg.webp">
-    <link rel="stylesheet" href="./css/tailwind.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d0d0d;
-            color: #f0f0f0;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Grenze+Gotisch:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Grenze+Gotisch:wght@500&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        document.documentElement.classList.add('js');
+        // As lâmpadas acendem só na primeira visita da sessão
+        try {
+            if (!sessionStorage.getItem('luz')) {
+                document.documentElement.classList.add('acender');
+                sessionStorage.setItem('luz', 'acesa');
+            }
+        } catch (e) { }
+    </script>
 </head>
 
 <body>
-    <header id="main-header" class="bg-black/80 shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center h-20">
-            <!-- Logo/Nome do Estúdio: Branco (cor do logo) -->
-            <a href="index.html" class="text-3xl font-bold text-white hover:text-gray-300 transition">
-                Corpus Cult
-            </a>
-            <nav class="hidden md:block">
-                <ul class="flex space-x-6 text-lg" id="desktop-menu">
-                    <li><a href="index.html" class="hover:text-green-500 transition">Início</a></li>
-                    <li><a href="sobre.html" class="hover:text-green-500 transition">Sobre</a></li>
-                    <li><a href="#galeria" class="hover:text-green-500 transition">Galeria</a></li>
-                    <li><a href="contato.html" class="hover:text-green-500 transition">Contato</a></li>
-                </ul>
-            </nav>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-            <!-- Botão do Menu Mobile (para o JS) -->
-            <button id="menu-toggle"
-                class="md:hidden text-white p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition">
-                <!-- Ícone SVG de menu -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" x2="20" y1="12" y2="12" />
-                    <line x1="4" x2="20" y1="6" y2="6" />
-                    <line x1="4" x2="20" y1="18" y2="18" />
-                </svg>
-            </button>
-        </div>
-        <nav id="mobile-menu"
-            class="hidden md:hidden absolute w-full bg-black/90 shadow-2xl transition-all duration-300">
-            <ul class="flex flex-col text-center py-4 space-y-2 text-xl border-t border-gray-800">
-                <li><a href="index.html" class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Início</a>
-                </li>
-                <li><a href="sobre.html" class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Sobre</a>
-                </li>
-                <li><a href="#galeria" class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Galeria</a>
-                </li>
-                <li><a href="contato.html"
-                        class="block py-2 hover:bg-gray-800 hover:text-green-500 transition">Contato</a></li>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+            <rect width="18" height="18" x="3" y="3" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M17 7h.01" />
+        </symbol>
+    </svg>
+
+    <header class="topo vidro">
+        <a class="topo__marca" href="index.html">
+            <img src="img/site/marca-c.webp" alt="" width="54" height="96">
+            Corpus Cult
+        </a>
+        <button class="topo__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"></button>
+        <nav class="topo__nav vidro" id="menu" aria-label="Principal">
+            <ul>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#artistas">Artistas</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- 3. MAIN DE CONTEÚDO PRINCIPAL -->
-    <main class="container mx-auto px-4 py-12 min-h-screen">
-        <!-- Seção Hero/Destaque com Imagem de Fundo (Classe 'hero-section' para o CSS) -->
-        <section class="hero-section text-center py-20 rounded-xl shadow-2xl mb-16">
+    <main id="conteudo">
 
-            <!-- Logo da Corpus Cult -->
-            <div class="mb-6">
-                <img src="logo-icon-white.webp" alt="Logo Corpus Cult" width="144" height="144" fetchpriority="high"
-                    class="w-36 h-36 mx-auto rounded-full border-2 border-green-500">
-            </div>
+        <!-- Abertura: a sala do estúdio de ponta a ponta -->
+        <section class="sala">
+            <picture class="sala__foto">
+                <source media="(max-aspect-ratio: 3/4)" srcset="img/site/sala-retrato.webp" type="image/webp">
+                <img src="img/site/sala-1440.webp" srcset="img/site/sala-1440.webp 1440w, img/site/sala-2400.webp 2400w" sizes="100vw"
+                    alt="Interior do estúdio: parede verde, lâmpadas acesas e o letreiro Corpus Cult ao fundo" width="1440" height="1080" fetchpriority="high">
+            </picture>
 
-            <!-- Painel Glassmorphism -->
-            <div
-                class="max-w-2xl mx-4 md:mx-auto bg-black/45 backdrop-blur-md p-6 md:p-8 rounded-2xl border border-white/10 shadow-2xl">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4">Arte na Sua Pele</h1>
-                <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-xl mx-auto">Experiência e criatividade em cada
-                    traço. Transforme
-                    sua ideia em uma arte única.</p>
+            <h1>Arte na sua pele</h1>
 
-                <a href="contato.html"
-                    class="inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-full text-lg shadow-xl hover:bg-green-700 transition transform hover:scale-105">Agende
-                    sua Sessão</a>
+            <div class="painel vidro">
+                <div class="painel__frente vidro vidro--frente">
+                    <p>Experiência e criatividade em cada traço. Transforme sua ideia em uma arte única.</p>
+                    <a class="botao botao--luz" href="contato.html">Agende sua sessão</a>
+                </div>
+                <a class="painel__base" href="#localizacao">Rua Irineu Joffily, 235, Centro, Campina Grande</a>
             </div>
         </section>
 
-        <!-- Seção Galeria de Artistas (com uso de Imagem e lista) -->
-        <section id="galeria" class="mb-16">
-            <h2 class="text-4xl font-bold text-center mb-12 text-white">Nossos Artistas em Destaque</h2>
-
-            <div class="artist-card-container">
-                <!-- Card do Artista 1 -->
-                <div
-                    class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-sandro.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto do tatuador Sandro"
-                        class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
-                    <div class="flex flex-col flex-1 h-full w-full">
-                        <h3 class="text-2xl font-semibold text-white">Sandro Pereira</h3>
-                        <p class="text-gray-400 mb-2">Especialista em Blackwork e Realismo Preto e Cinza.</p>
-                        <ul class="list-none text-gray-500 mb-4 h-full md:list-disc md:list-inside">
-                            <li>Realismo</li>
-                            <li>Blackwork</li>
-                            <li>Cobertura</li>
-                        </ul>
-                        <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/sandropereira2?igsh=MWZtYzhnbGVuaHFpYQ==" target="_blank"
-                                class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.5" y1="6.5" y2="6.5" />
-                                </svg>
-                                Seguir no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- NOVO: Card do Artista 2-->
-                <div
-                    class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-laura.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto da Laura"
-                        class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
-                    <div class="flex flex-col flex-1 h-full w-full">
-                        <h3 class="text-2xl font-semibold text-white">Laura Sampaio</h3>
-                        <p class="text-gray-400 mb-2">Especialista em Body Piercing.</p>
-                        <ul class="list-none text-gray-500 mb-4 h-full md:list-disc md:list-inside">
-                            <li>Dermal</li>
-                            <li>Furos Básicos</li>
-                            <li>Atualizações de joias</li>
-                        </ul>
-                        <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/laurabodyart_/" target="_blank"
-                                class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.5" y1="6.5" y2="6.5" />
-                                </svg>
-                                Seguir no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card do Artista 3 -->
-                <div
-                    class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-yanci.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto do tatuador Yanci"
-                        class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
-                    <div class="flex flex-col flex-1 h-full w-full">
-                        <h3 class="text-2xl font-semibold text-white">Yanci</h3>
-                        <p class="text-gray-400 mb-2">Focado em tatuagens OldSchool.</p>
-                        <ul class="list-none text-gray-500 mb-4 h-full md:list-disc md:list-inside">
-                            <li>Blackwork</li>
-                            <li>Lettering</li>
-                            <li>Fine-line</li>
-                        </ul>
-                        <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/yancitatuagem?igsh=MWY4OGdoY2NlM2Jqeg==" target="_blank"
-                                class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.5" y1="6.5" y2="6.5" />
-                                </svg>
-                                Seguir no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card do Artista 4 -->
-                <div
-                    class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-gabriel.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto de Gabriel"
-                        class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
-                    <div class="flex flex-col flex-1 h-full w-full">
-                        <h3 class="text-2xl font-semibold text-white">Gabriel</h3>
-                        <p class="text-gray-400 mb-2">Especialista em tatuagens em Realismo e Blackwork.</p>
-                        <ul class="list-none text-gray-500 mb-4 h-full md:list-disc md:list-inside">
-                            <li>BlackWork</li>
-                            <li>Neo Tradicional</li>
-                            <li>Linework</li>
-                        </ul>
-                        <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/sousa.tattooer/" target="_blank"
-                                class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.5" y1="6.5" y2="6.5" />
-                                </svg>
-                                Seguir no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card do Artista 5 -->
-                <div
-                    class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-erik.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto de Erik"
-                        class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
-                    <div class="flex flex-col flex-1 h-full w-full">
-                        <h3 class="text-2xl font-semibold text-white">Erik</h3>
-                        <p class="text-gray-400 mb-2">Especialista em tatuagens OldSchool e Tradicional.</p>
-                        <ul class="list-none text-gray-500 mb-4 h-full md:list-disc md:list-inside">
-                            <li>Fine Line</li>
-                            <li>Oriental</li>
-                            <li>New Tradicional</li>
-                        </ul>
-                        <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/eriknoirtattoo/" target="_blank"
-                                class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.5" y1="6.5" y2="6.5" />
-                                </svg>
-                                Seguir no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card do Artista 6 -->
-                <div
-                    class="bg-gray-800 p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6 h-full">
-                    <img src="foto-juliana.webp" loading="lazy" width="144" height="144" onerror="this.onerror=null;" alt="Foto de Juliana"
-                        class="rounded-full w-36 h-36 object-cover border-4 border-green-500 shrink-0">
-                    <div class="flex flex-col flex-1 h-full w-full">
-                        <h3 class="text-2xl font-semibold text-white">Juliana</h3>
-                        <p class="text-gray-400 mb-2">Especialista em cores vibrantes e New School.</p>
-                        <ul class="list-none text-gray-500 mb-4 h-full md:list-disc md:list-inside">
-                            <li>New School</li>
-                            <li>Full Color</li>
-                            <li>Geek / Pop</li>
-                        </ul>
-                        <div class="mt-auto flex justify-center md:justify-start">
-                            <a href="https://www.instagram.com/juutattoo__/" target="_blank"
-                                class="text-green-500 hover:text-green-400 transition text-sm flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                    <line x1="17.5" x2="17.5" y1="6.5" y2="6.5" />
-                                </svg>
-                                Seguir no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
+        <!-- Galeria: fotos inteiras, sem corte. --prop é largura ÷ altura da foto,
+             é isso que deixa as três com a mesma altura -->
+        <section class="artes" id="galeria">
+            <div class="artes__cabeca">
+                <h2>Artes em destaque</h2>
+                <a class="link" href="https://www.instagram.com/corpuscult/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> Ver mais no Instagram</a>
             </div>
-
-            <!-- Link Externo -->
-            <div class="text-center mt-10">
-                <a href="https://www.instagram.com/corpuscult/" target="_blank"
-                    class="text-gray-400 hover:text-green-500 underline transition">Veja Mais Trabalhos no Instagram do
-                    Studio</a>
+            <div class="artes__fila">
+                <div class="artes__luz" aria-hidden="true">
+                    <img src="img/site/cristo-luz.webp" alt="" width="32" height="32" loading="lazy" style="--prop: 1.000">
+                    <img src="img/site/coruja-luz.webp" alt="" width="32" height="32" loading="lazy" style="--prop: 0.812">
+                    <img src="img/site/maria-luz.webp" alt="" width="32" height="32" loading="lazy" style="--prop: 0.817">
+                </div>
+                <div class="artes__fotos">
+                    <a class="arte" href="https://www.instagram.com/p/DVPS4SwAb2I/" target="_blank" rel="noopener" style="--prop: 1.000">
+                        <img src="img/site/cristo.webp" alt="Tatuagem realista no antebraço: Cristo com coroa de espinhos, acima de uma cruz" width="876" height="876" loading="lazy">
+                        <span class="arte__nome vidro"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Cristo e a cruz <small>por Sandro</small></span></span>
+                    </a>
+                    <a class="arte" href="https://www.instagram.com/p/DVqcvZWjSF1/" target="_blank" rel="noopener" style="--prop: 0.812">
+                        <img src="img/site/coruja.webp" alt="Tatuagem realista de coruja com olhos amarelos na parte interna do braço" width="828" height="1020" loading="lazy">
+                        <span class="arte__nome vidro"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Coruja <small>por Gabriel</small></span></span>
+                    </a>
+                    <a class="arte" href="https://www.instagram.com/p/DVjbRmqkbkq/?img_index=1" target="_blank" rel="noopener" style="--prop: 0.817">
+                        <img src="img/site/maria.webp" alt="Tatuagem realista nos dois antebraços: Nossa Senhora em um e Jesus com o calvário no outro" width="828" height="1013" loading="lazy">
+                        <span class="arte__nome vidro"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Jesus e Nossa Senhora <small>por Gabriel</small></span></span>
+                    </a>
+                </div>
             </div>
         </section>
 
-        <!-- Seção de Postagens do Instagram -->
-        <section id="postagens" class="my-16 p-6 bg-gray-900 rounded-xl shadow-2xl">
-            <h2 class="text-4xl font-bold text-center mb-8 text-white">Artes em Destaque</h2>
+        <!-- Artistas: a foto escolhida vira o fundo inteiro da seção -->
+        <section class="palco" id="artistas" aria-labelledby="titulo-artistas">
+            <h2 id="titulo-artistas">Nossos artistas</h2>
 
-            <!-- Grid para Postagens (3 colunas em desktop) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                <!-- Postagem 1 -->
-                <a href="https://www.instagram.com/p/DVPS4SwAb2I/" target="_blank"
-                    class="block group relative overflow-hidden rounded-xl shadow-lg border-2 border-gray-800 hover:border-green-600 transition transform hover:scale-[1.01]">
-                    <!-- Imagem da Postagem -->
-                    <img src="post1.webp" loading="lazy" width="600" height="600" onerror="this.onerror=null;" alt="Tatuagem Solo Leveling"
-                        class="w-full h-full object-cover aspect-square transition duration-500 group-hover:opacity-75">
-
-                    <!-- Overlay de Ícone de Link (aparece no hover) -->
-                    <div
-                        class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="text-white">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 rounded-full" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg>
-                    </div>
-                </a>
-
-                <!-- Postagem 2 -->
-                <a href="https://www.instagram.com/p/DVqcvZWjSF1/" target="_blank"
-                    class="block group relative overflow-hidden rounded-xl shadow-lg border-2 border-gray-800 hover:border-green-600 transition transform hover:scale-[1.01]">
-                    <img src="post2.webp" loading="lazy" width="600" height="600" onerror="this.onerror=null;" alt="Tatuagem fechamento de braço BioOrganico"
-                        class="w-full h-auto object-cover aspect-square transition duration-500 group-hover:opacity-75">
-
-                    <div
-                        class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="text-white">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 rounded-full" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg>
-                    </div>
-                </a>
-
-                <!-- Postagem 3 -->
-                <a href="https://www.instagram.com/p/DVjbRmqkbkq/?img_index=1" _blank"
-                    class="block group relative overflow-hidden rounded-xl shadow-lg border-2 border-gray-800 hover:border-green-600 transition transform hover:scale-[1.01]">
-                    <img src="post3.webp" loading="lazy" width="600" height="600" onerror="this.onerror=null;" alt="Tatuagem Águia"
-                        class="w-full h-auto object-cover aspect-square transition duration-500 group-hover:opacity-75">
-
-                    <div
-                        class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="text-white">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg>
-                    </div>
-                </a>
+            <div class="palco__nomes" role="group" aria-label="Escolha um artista">
+                <button type="button" data-artista="sandro" aria-pressed="true">Sandro<span> Pereira</span></button>
+                <button type="button" data-artista="laura" aria-pressed="false">Laura<span> Sampaio</span></button>
+                <button type="button" data-artista="yanci" aria-pressed="false">Yanci</button>
+                <button type="button" data-artista="gabriel" aria-pressed="false">Gabriel</button>
+                <button type="button" data-artista="erik" aria-pressed="false">Erik</button>
+                <button type="button" data-artista="juliana" aria-pressed="false">Juliana</button>
             </div>
 
+            <div class="palco__vidro vidro" aria-hidden="true"></div>
+
+            <ul class="palco__lista">
+                <li class="artista ativo" id="artista-sandro">
+                    <img class="artista__luz" src="img/site/sandro-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/sandro.webp" alt="Retrato de Sandro Pereira" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Sandro Pereira</h3>
+                            <p class="artista__frase">Blackwork e realismo em preto e cinza.</p>
+                            <ul class="artista__estilos">
+                                <li>Realismo</li>
+                                <li>Blackwork</li>
+                                <li>Cobertura</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/sandropereira2?igsh=MWZtYzhnbGVuaHFpYQ==" target="_blank" rel="noopener" aria-label="Instagram de Sandro Pereira"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=sandro">Agendar com Sandro</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="artista" id="artista-laura">
+                    <img class="artista__luz" src="img/site/laura-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/laura.webp" alt="Retrato de Laura Sampaio" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Laura Sampaio</h3>
+                            <p class="artista__frase">Body piercing e troca de joias.</p>
+                            <ul class="artista__estilos">
+                                <li>Dermal</li>
+                                <li>Furos básicos</li>
+                                <li>Atualização de joias</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/laurabodyart_/" target="_blank" rel="noopener" aria-label="Instagram de Laura Sampaio"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=laura">Agendar com Laura</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="artista" id="artista-yanci">
+                    <img class="artista__luz" src="img/site/yanci-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/yanci.webp" alt="Retrato de Yanci" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Yanci</h3>
+                            <p class="artista__frase">Tatuagem old school.</p>
+                            <ul class="artista__estilos">
+                                <li>Blackwork</li>
+                                <li>Lettering</li>
+                                <li>Fine line</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/yancitatuagem?igsh=MWY4OGdoY2NlM2Jqeg==" target="_blank" rel="noopener" aria-label="Instagram de Yanci"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=yanci">Agendar com Yanci</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="artista" id="artista-gabriel">
+                    <img class="artista__luz" src="img/site/gabriel-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/gabriel.webp" alt="Retrato de Gabriel" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Gabriel</h3>
+                            <p class="artista__frase">Realismo e blackwork.</p>
+                            <ul class="artista__estilos">
+                                <li>Blackwork</li>
+                                <li>Neotradicional</li>
+                                <li>Linework</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/sousa.tattooer/" target="_blank" rel="noopener" aria-label="Instagram de Gabriel"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=gabriel">Agendar com Gabriel</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="artista" id="artista-erik">
+                    <img class="artista__luz" src="img/site/erik-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/erik.webp" alt="Retrato de Erik" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Erik</h3>
+                            <p class="artista__frase">Old school e tradicional.</p>
+                            <ul class="artista__estilos">
+                                <li>Fine line</li>
+                                <li>Oriental</li>
+                                <li>Neotradicional</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/eriknoirtattoo/" target="_blank" rel="noopener" aria-label="Instagram de Erik"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=erik">Agendar com Erik</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="artista" id="artista-juliana">
+                    <img class="artista__luz" src="img/site/juliana-luz.webp" alt="" width="32" height="32" loading="lazy">
+                    <img class="artista__foto" src="img/site/juliana.webp" alt="Retrato de Juliana" width="960" height="960" loading="lazy">
+                    <div class="artista__ficha">
+                        <div class="artista__texto">
+                            <h3>Juliana</h3>
+                            <p class="artista__frase">Cores vibrantes e new school.</p>
+                            <ul class="artista__estilos">
+                                <li>New school</li>
+                                <li>Full color</li>
+                                <li>Geek e pop</li>
+                            </ul>
+                        </div>
+                        <div class="artista__acoes vidro vidro--frente">
+                            <a class="botao" href="https://www.instagram.com/juutattoo__/" target="_blank" rel="noopener" aria-label="Instagram de Juliana"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg> <span>Instagram</span></a>
+                            <a class="botao botao--luz" href="contato.html?artista=juliana">Agendar com Juliana</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
         </section>
 
-
-        <!-- Seção de Localização com Mapa Embutido -->
-        <section id="localizacao" class="my-16 p-6 bg-gray-900 rounded-xl shadow-2xl">
-            <h2 class="text-4xl font-bold text-center mb-6 text-white">Onde Nos Encontrar</h2>
-
-            <p class="text-center text-lg text-gray-300 mb-6">
-                Nosso estúdio está localizado em:
-                <span class="font-semibold text-green-400 block mt-1">Rua Irineu Joffily 235 Centro, Campina Grande -
-                    Pb</span>
-            </p>
-
-            <!-- Iframe do Google Maps (Mapa Embutido) -->
-            <div class="w-full overflow-hidden rounded-lg border-4 border-green-600 shadow-xl">
+        <!-- Localização: o mapa de ponta a ponta -->
+        <section class="mapa" id="localizacao" aria-labelledby="titulo-mapa">
+            <div class="mapa__quadro">
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.622606554868!2d-35.8856015243169!3d-7.227447470984925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ac1e469e38d4a9%3A0xc3f345c22533c36!2sRua%20Irineu%20Joffily%2C%20235%20-%20Centro%2C%20Campina%20Grande%20-%20PB%2C%2058400-050%20Brasil!5e0!3m2!1spt-BR!2sbr!4v1678972304859!5m2!1spt-BR!2sbr"
-                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" title="Mapa de localização do estúdio Corpus Cult">
-                </iframe>
+                    allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa de localização do estúdio Corpus Cult"></iframe>
             </div>
-
-            <!-- Link direto para o Google Maps para navegação em dispositivos móveis -->
-            <div class="text-center mt-6">
-                <a href="https://maps.app.goo.gl/9cKUfUNFfQ5aCjCe9" target="_blank"
-                    class="inline-block bg-green-600 text-white font-bold py-2 px-6 rounded-full text-md shadow-lg hover:bg-green-700 transition">
-                    Abrir no Google Maps para Navegação
-                </a>
+            <div class="mapa__painel vidro">
+                <div class="vidro vidro--frente">
+                    <h2 id="titulo-mapa">Onde nos encontrar</h2>
+                    <address class="mapa__endereco">Rua Irineu Joffily, 235, Centro<br>Campina Grande, PB</address>
+                    <div class="mapa__acoes">
+                        <a class="botao botao--luz" href="https://maps.app.goo.gl/9cKUfUNFfQ5aCjCe9" target="_blank" rel="noopener">Abrir no Google Maps</a>
+                        <a class="botao" href="https://wa.me/5583988075802" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+                    </div>
+                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Botão Voltar ao Topo (Manipulado pelo JS) -->
-    <button id="back-to-top"
-        class="fixed bottom-6 right-6 bg-green-600 text-white p-3 rounded-full shadow-lg hover:bg-green-700 transition-opacity opacity-0 invisible">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m18 15-6-6-6 6" />
-        </svg>
-    </button>
-
-    <!-- 4. FOOTER OBRIGATÓRIO -->
-    <footer class="bg-black/90 text-gray-400 py-8 mt-12 border-t border-gray-800">
-        <div class="container mx-auto px-4 text-center">
-            <p>&copy; 2025 Corpus Cult. Todos os direitos reservados.</p>
-            <div class="mt-2 text-sm">
-                <a href="sobre.html" class="hover:text-green-500 mx-2">Política de Privacidade</a> |
-                <a href="contato.html" class="hover:text-green-500 mx-2">Localização</a>
-            </div>
-        </div>
+    <footer class="rodape">
+        <img class="rodape__selo" src="img/site/selo.webp" alt="Selo Corpus Cult, tattoo e piercing, desde 2015" width="480" height="480" loading="lazy">
+        <ul>
+            <li><a href="index.html#galeria">Galeria</a></li>
+            <li><a href="index.html#artistas">Artistas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <ul>
+            <li><a href="https://wa.me/5583988075802" target="_blank" rel="noopener">WhatsApp (83) 98807-5802</a></li>
+            <li><a href="https://www.instagram.com/corpuscult/" target="_blank" rel="noopener">Instagram @corpuscult</a></li>
+            <li><a href="index.html#localizacao">Rua Irineu Joffily, 235, Centro</a></li>
+            <li><a href="#conteudo">Voltar ao topo</a></li>
+        </ul>
+        <p class="rodape__fim">&copy; Corpus Cult, desde 2015. Todos os direitos reservados.</p>
     </footer>
 
-    <!-- Carrega o script JS externo obrigatório -->
-    <script src="./js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>

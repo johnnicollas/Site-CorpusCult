@@ -1,133 +1,168 @@
 document.addEventListener('DOMContentLoaded', () => {
+    iniciarMenu();
+    iniciarPalco();
+    iniciarFormulario();
+});
 
-    // 1. MANIPULAÇÃO DE ELEMENTOS (document.querySelector, addEventListener)
+/* ---------- Menu do celular ---------- */
 
-    // Elementos do Menu Mobile (Interação 1)
-    const menuToggle = document.querySelector('#menu-toggle');
-    const mobileMenu = document.querySelector('#mobile-menu');
+function iniciarMenu() {
+    const botao = document.querySelector('#menu-toggle');
+    const menu = document.querySelector('#menu');
+    if (!botao || !menu) return;
 
-    // Botão Voltar ao Topo (Interação 2)
-    const backToTopButton = document.querySelector('#back-to-top');
+    const abrir = (aberto) => {
+        menu.classList.toggle('aberto', aberto);
+        botao.setAttribute('aria-expanded', aberto);
+        botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    };
+    const estaAberto = () => menu.classList.contains('aberto');
 
-    const contactForm = document.querySelector('#contact-form');
-
-    // ABRIR/FECHAR MENU MOBILE (EVENTO CLICK)
-    if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    }
-
-    window.addEventListener('scroll', () => {
-        // Mostra o botão após rolar 300px
-        if (window.scrollY > 300) {
-            backToTopButton.classList.remove('invisible', 'opacity-0');
-            backToTopButton.classList.add('visible', 'opacity-100');
-        } else {
-            backToTopButton.classList.remove('visible', 'opacity-100');
-            backToTopButton.classList.add('invisible', 'opacity-0');
+    botao.addEventListener('click', () => abrir(!estaAberto()));
+    menu.addEventListener('click', (evento) => {
+        if (evento.target.closest('a')) abrir(false);
+    });
+    document.addEventListener('click', (evento) => {
+        if (estaAberto() && !evento.target.closest('.topo')) abrir(false);
+    });
+    document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape' && estaAberto()) {
+            abrir(false);
+            botao.focus();
         }
     });
+}
 
-    // EVENTO de CLICK para rolar para o topo
-    if (backToTopButton) {
-        backToTopButton.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth' // Rola suavemente
-            });
+/* ---------- Artistas: a foto escolhida vira o fundo da seção ---------- */
+
+function iniciarPalco() {
+    const palco = document.querySelector('.palco');
+    if (!palco) return;
+
+    const botoes = [...palco.querySelectorAll('[data-artista]')];
+
+    const mostrar = (id) => {
+        botoes.forEach((botao) => {
+            const ativo = botao.dataset.artista === id;
+            botao.setAttribute('aria-pressed', ativo);
+            document.querySelector(`#artista-${botao.dataset.artista}`).classList.toggle('ativo', ativo);
         });
-    }
+    };
 
-    if (contactForm) {
-        contactForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Impede o envio padrão do formulário
+    botoes.forEach((botao) => {
+        botao.addEventListener('click', () => mostrar(botao.dataset.artista));
+    });
 
-            const nome = document.querySelector('#nome').value.trim();
-            const telefone = document.querySelector('#telefone').value.trim();
-            const estilo = document.querySelector('#estilo').value;
-            const mensagem = document.querySelector('#mensagem').value.trim();
-            const resultado = document.querySelector('#form-message');
+    // No celular, arrastar para o lado troca de artista
+    let inicio = null;
+    palco.addEventListener('touchstart', (evento) => {
+        const toque = evento.changedTouches[0];
+        inicio = { x: toque.clientX, y: toque.clientY };
+    }, { passive: true });
+    palco.addEventListener('touchend', (evento) => {
+        if (!inicio) return;
+        const toque = evento.changedTouches[0];
+        const dx = toque.clientX - inicio.x;
+        const dy = toque.clientY - inicio.y;
+        inicio = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 2) return;
 
-            let isValid = true;
-            let feedback = '';
+        const atual = botoes.findIndex((botao) => botao.getAttribute('aria-pressed') === 'true');
+        const proximo = (atual + (dx < 0 ? 1 : -1) + botoes.length) % botoes.length;
+        mostrar(botoes[proximo].dataset.artista);
+    }, { passive: true });
 
-            if (nome.length < 3) {
-                isValid = false;
-                feedback += 'Nome deve ter pelo menos 3 caracteres.<br>';
-            }
+    // Links como index.html#artista-erik (página Sobre) abrem no artista certo
+    const abrirPeloEndereco = () => {
+        const id = location.hash.replace('#artista-', '');
+        if (location.hash.startsWith('#artista-') && botoes.some((b) => b.dataset.artista === id)) {
+            mostrar(id);
+            palco.scrollIntoView();
+        }
+    };
+    abrirPeloEndereco();
+    window.addEventListener('hashchange', abrirPeloEndereco);
+}
 
-            if (estilo === '') {
-                isValid = false;
-                feedback += 'Por favor, selecione um estilo de tatuagem.<br>';
-            }
+/* ---------- Pedido de orçamento pelo WhatsApp ---------- */
 
-            if (mensagem === '') {
-                isValid = false;
-                feedback += 'Por favor, descreva sua ideia.<br>';
-            }
+function iniciarFormulario() {
+    const formulario = document.querySelector('#contact-form');
+    if (!formulario) return;
 
-            if (isValid) {
-                const numeroWhatsApp = '5583988075802';
+    const WHATSAPP = '5583988075802';
+    const campos = formulario.elements;
+    const aviso = document.querySelector('#form-message');
+    formulario.noValidate = true; // as mensagens de erro são as nossas, ao lado de cada campo
 
-                const textoPlano = `Olá, meu nome é ${nome}.\n` +
-                    `Telefone: ${telefone}\n` +
-                    `Tatuador Preferido: ${estilo}\n` +
-                    `Ideia: ${mensagem}`;
+    // contato.html?artista=erik já chega com o artista escolhido
+    const pedido = new URLSearchParams(location.search).get('artista');
+    const opcao = [...campos.artista.options].find((o) => pedido && o.dataset.artista === pedido);
+    if (opcao) opcao.selected = true;
 
-                const textoWhatsApp = encodeURIComponent(textoPlano);
+    const regras = {
+        nome: (valor) => valor.length < 3 && 'Escreva seu nome com pelo menos 3 letras.',
+        tamanho: () => !campos.tamanho.validity.valid && 'Use um número inteiro de 1 a 200.',
+        artista: (valor) => valor === '' && 'Escolha um artista ou marque “Ainda não sei”.',
+        mensagem: (valor) => valor === '' && 'Descreva sua ideia para o estúdio calcular o orçamento.',
+    };
 
-                const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${textoWhatsApp}`;
+    const validar = (nome) => {
+        const campo = campos[nome];
+        const erro = regras[nome](campo.value.trim());
+        const idErro = `${nome}-erro`;
+        document.getElementById(idErro)?.remove();
 
-                resultado.className = 'mt-4 p-3 bg-green-600 text-white rounded-lg text-center';
-                feedback = 'Redirecionando para o WhatsApp...';
+        if (erro) {
+            const texto = document.createElement('p');
+            texto.id = idErro;
+            texto.className = 'campo__erro';
+            texto.textContent = erro;
+            campo.after(texto);
+            campo.setAttribute('aria-invalid', 'true');
+            campo.setAttribute('aria-describedby', idErro);
+        } else {
+            campo.removeAttribute('aria-invalid');
+            campo.removeAttribute('aria-describedby');
+        }
+        return !erro;
+    };
 
-                // Redireciona o usuário para o WhatsApp
-                window.open(linkWhatsApp, '_blank');
-
-                contactForm.reset();
-            } else {
-                resultado.className = 'mt-4 p-3 bg-red-600 text-white rounded-lg';
-            }
-
-            resultado.innerHTML = feedback;
+    // Depois do primeiro erro, o campo se corrige enquanto a pessoa digita
+    Object.keys(regras).forEach((nome) => {
+        campos[nome].addEventListener('input', () => {
+            if (campos[nome].hasAttribute('aria-invalid')) validar(nome);
         });
-    }
+    });
 
-    const artistas = [
-        { nome: 'Kaique "The Shadow"', especialidade: 'Blackwork', email: 'kaique@corpustcult.com' },
-        { nome: 'Julia "Ink Flow"', especialidade: 'Aquarela', email: 'julia@corpustcult.com' },
-        { nome: 'Ramon "Geometric"', especialidade: 'Geométrico', email: 'ramon@corpustcult.com' }
-    ];
+    formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        aviso.replaceChildren();
 
-    function buscarArtistaPorEspecialidade(especialidade) {
-        // USO DE LOOP (forEach)
-        let encontrados = [];
-        artistas.forEach(artista => {
-            // USO DE CONDICIONAL (if)
-            if (artista.especialidade === especialidade) {
-                encontrados.push(artista.nome);
-            }
-        });
+        const invalidos = Object.keys(regras).filter((nome) => !validar(nome));
+        if (invalidos.length) {
+            campos[invalidos[0]].focus();
+            return;
+        }
 
-        // Exemplo de log para demonstrar a função
-        console.log(`[Corpus Cult] Artistas em ${especialidade}:`, encontrados);
-        return encontrados;
-    }
+        const valor = (nome) => campos[nome].value.trim();
+        const texto = [
+            `Olá, meu nome é ${valor('nome')}.`,
+            valor('telefone') && `Telefone: ${valor('telefone')}`,
+            `Artista: ${valor('artista')}`,
+            valor('tamanho') && `Tamanho: ${valor('tamanho')} cm`,
+            `Ideia: ${valor('mensagem')}`,
+        ].filter(Boolean).join('\n');
 
-    // Exemplo de chamada da função ao carregar a página
-    buscarArtistaPorEspecialidade('Blackwork');
-    const footerElement = document.querySelector('footer div.text-center');
+        const endereco = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+        window.open(endereco, '_blank', 'noopener');
 
-    if (footerElement) {
-        // Cria um novo elemento (createElement obrigatório)
-        const versionP = document.createElement('p');
-        versionP.classList.add('text-xs', 'mt-1', 'text-gray-600');
-
-        // Define o conteúdo (textContent obrigatório)
-        versionP.textContent = 'Corpus Cult Versão 1.0 (Projeto Base)';
-
-        // Adiciona ao rodapé (appendChild obrigatório)
-        footerElement.appendChild(versionP);
-    }
-});
+        // O texto continua no formulário: se o navegador bloquear a aba, nada se perde
+        const link = document.createElement('a');
+        link.href = endereco;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Abrir a conversa';
+        aviso.append('Seu pedido está pronto no WhatsApp. Se a aba não abriu: ', link);
+    });
+}
