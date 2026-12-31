@@ -87,7 +87,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-h1, h2, .topo__marca {
+h1, h2 {
     font-family: var(--titulo);
     font-weight: 500;
     text-wrap: balance;
@@ -245,13 +245,11 @@ p { text-wrap: pretty; }
 .topo__marca {
     display: flex;
     align-items: center;
-    gap: var(--e2);
+    min-width: 3rem;
     min-height: 3rem;
-    font-size: var(--f2);
-    line-height: var(--l2);
 }
 
-.topo__marca img { width: auto; height: 2rem; }
+.topo__marca img { width: auto; height: 2.5rem; }
 
 .topo__menu {
     position: relative;
@@ -293,7 +291,7 @@ p { text-wrap: pretty; }
 }
 
 /* O menu aberto precisa de fundo próprio: clip-path desliga o desfoque */
-.topo__nav::before { background: rgb(10 31 16 / .96); }
+.topo__nav::before { background: var(--sombra); }
 
 .topo__nav.aberto {
     visibility: visible;
@@ -374,7 +372,8 @@ p { text-wrap: pretty; }
 }
 
 /* As lâmpadas acendem uma vez, na chegada */
-.acender .sala__foto img { animation: acender 1.4s linear both; }
+.acender .sala__foto img,
+.acender .nome__letras svg { animation: acender 1.4s linear both; }
 
 @keyframes acender {
     0%, 16% { filter: brightness(.16); }
@@ -415,8 +414,49 @@ a.painel__base:hover { background: rgb(242 247 238 / .12); }
         padding-bottom: var(--e8);
     }
 
-    .sala h1 { max-width: 7em; }
+    .nome { flex: 1; }
     .painel { flex: none; width: 25rem; }
+}
+
+/* A marca por extenso: as letras do letreiro da parede, uma palavra por linha.
+   Quando há largura, as duas ficam na mesma linha, como no estúdio.
+   1490 e 984 são as larguras das palavras no desenho. */
+.nome {
+    position: relative;
+    display: grid;
+    gap: var(--e2);
+    max-width: 32rem;
+    font: 600 var(--f1) / var(--l1) var(--corpo);
+}
+
+.nome__letras {
+    display: grid;
+    gap: var(--e2);
+    margin-left: -1.74%; /* a haste do C, e não a ponta, alinha com a margem */
+    filter: drop-shadow(0 2px 0 rgb(8 21 11 / .56)) drop-shadow(0 16px 24px rgb(8 21 11 / .56));
+}
+
+.nome__letras svg { display: block; width: 100%; height: auto; fill: var(--luz); }
+.nome__letras svg + svg { width: calc(100% * 984 / 1490); }
+
+.nome__linha { letter-spacing: .24em; text-transform: uppercase; }
+
+/* Penumbra de ponta a ponta: no celular o nome passa por cima das lâmpadas do teto */
+@media (max-width: 39.99rem), (max-width: 63.99rem) and (max-height: 32rem) {
+    .nome::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: calc(-1 * var(--e8)) calc(-1 * var(--margem));
+        background: linear-gradient(transparent, rgb(10 31 16 / .48) 4rem calc(100% - 4rem), transparent);
+    }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem), (min-width: 80rem) {
+    .nome { gap: var(--e3); max-width: 70rem; }
+    .nome__letras { grid-template-columns: 1490fr 984fr; gap: 3.4%; margin-left: -1.01%; }
+    .nome__letras svg + svg { width: 100%; }
+    .nome__linha { font-size: var(--f2); line-height: var(--l2); }
 }
 
 /* ---------- Artes: fotos inteiras, lado a lado, sem corte ---------- */
